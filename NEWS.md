@@ -10,6 +10,7 @@
 * `viridis()` and `viridisMap()` now stop with an error when `alpha` is longer than `n`.
 * Require numeric `alpha` values in `viridis()` and `viridisMap()`.
 * Require R 2.15.0 or later.
+* Fix `viridisMap()` options `"F"` and `"G"`.
 
 ---
 
@@ -21,7 +22,6 @@
 
 ## Minor improvements and fixes
 
-* Fix `viridisMap()` options `"F"` and `"G"`.
 * Fix new check issues. 
 
 ---
