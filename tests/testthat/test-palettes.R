@@ -161,5 +161,12 @@ test_that("viridisMap() applies the alpha rules of viridis()", {
     fixed = TRUE
   )
   expect_equal(viridisMap(3, alpha = c(0, 1))$alpha, c(0, 1, 0))
-  expect_equal(viridisMap(2.5, alpha = 0.5)$alpha, rep(0.5, 3))
+})
+
+test_that("viridis() and viridisMap() reject a bad n", {
+  msg <- "n must be a single non-negative whole number"
+  for (n in list(-1, 2.5, NA, Inf, c(2, 3), numeric(0), "3")) {
+    expect_error(viridis(n), msg)
+    expect_error(viridisMap(n), msg)
+  }
 })

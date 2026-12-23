@@ -30,4 +30,4 @@ Suggests:
     covr
 URL: https://sjmgarnier.github.io/viridisLite/, https://github.com/sjmgarnier/viridisLite/
 BugReports: https://github.com/sjmgarnier/viridisLite/issues/
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.2

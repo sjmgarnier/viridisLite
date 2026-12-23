@@ -2,6 +2,7 @@
 
 ## Minor improvements and fixes
 
+* `viridis()` and `viridisMap()` now stop with an error when `n` is not a single non-negative whole number.
 * `viridisMap()` now rejects the `alpha` values that `viridis()` rejects, and repeats a short `alpha` vector.
 
 ---

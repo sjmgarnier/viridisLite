@@ -37,6 +37,7 @@
 #' }
 #'
 #' @author Simon Garnier: \email{garnier@@njit.edu} / \href{https://bsky.app/profile/lostintheswarm.bsky.social}{@@lostintheswarm}
+#' @usage viridis.map
 "viridis.map"
 
 
@@ -45,7 +46,7 @@
 #' @description This function creates a vector of \code{n} equally spaced colors
 #'  along the selected color map.
 #'
-#' @param n The number of colors (\eqn{\ge 1}) to be in the palette.
+#' @param n A non-negative whole number of colors to be in the palette.
 #'
 #' @param alpha	The alpha transparency, a number in [0,1], see argument alpha in
 #' \code{\link[grDevices]{hsv}}.
@@ -120,6 +121,8 @@ viridis <- function(
   direction = 1,
   option = "D"
 ) {
+  check_n(n)
+
   if (begin < 0 | begin > 1 | end < 0 | end > 1) {
     stop("begin and end must be in [0,1]")
   }
@@ -195,6 +198,8 @@ viridisMap <- function(
   option = "D"
 ) {
   # nocov start
+  check_n(n)
+
   if (begin < 0 | begin > 1 | end < 0 | end > 1) {
     stop("begin and end must be in [0,1]")
   }
@@ -302,4 +307,12 @@ mako <- function(n, alpha = 1, begin = 0, end = 1, direction = 1) {
 #' @export
 turbo <- function(n, alpha = 1, begin = 0, end = 1, direction = 1) {
   viridis(n, alpha, begin, end, direction, option = "turbo")
+}
+
+check_n <- function(n) {
+  if (
+    !is.numeric(n) || length(n) != 1 || !is.finite(n) || n < 0 || n %% 1 != 0
+  ) {
+    stop("n must be a single non-negative whole number")
+  }
 }

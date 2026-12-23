@@ -31,7 +31,7 @@ mako(n, alpha = 1, begin = 0, end = 1, direction = 1)
 turbo(n, alpha = 1, begin = 0, end = 1, direction = 1)
 }
 \arguments{
-\item{n}{The number of colors (\eqn{\ge 1}) to be in the palette.}
+\item{n}{A non-negative whole number of colors to be in the palette.}
 
 \item{alpha}{The alpha transparency, a number in [0,1], see argument alpha in
 \code{\link[grDevices]{hsv}}.}
