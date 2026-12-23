@@ -150,3 +150,16 @@ test_that("palette generation is accurate", {
   expect_equal(mako(3), c("#0B0405FF", "#357BA2FF", "#DEF5E5FF"))
   expect_equal(turbo(3), c("#30123BFF", "#A2FC3CFF", "#7A0403FF"))
 })
+
+test_that("viridisMap() applies the alpha rules of viridis()", {
+  for (alpha in list(2, -1, NA)) {
+    expect_error(viridisMap(3, alpha = alpha), "not in [0,1]", fixed = TRUE)
+  }
+  expect_error(
+    suppressWarnings(viridisMap(3, alpha = "a")),
+    "not in [0,1]",
+    fixed = TRUE
+  )
+  expect_equal(viridisMap(3, alpha = c(0, 1))$alpha, c(0, 1, 0))
+  expect_equal(viridisMap(2.5, alpha = 0.5)$alpha, rep(0.5, 3))
+})

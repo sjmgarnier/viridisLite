@@ -1,3 +1,11 @@
+# viridisLite (development version)
+
+## Minor improvements and fixes
+
+* `viridisMap()` now rejects the `alpha` values that `viridis()` rejects, and repeats a short `alpha` vector.
+
+---
+
 # viridisLite 0.4.3
 
 ## New features

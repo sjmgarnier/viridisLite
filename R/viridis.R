@@ -254,6 +254,11 @@ viridisMap <- function(
     interpolate = "spline"
   )
   cols <- fn_cols(seq(begin, end, length.out = n)) / 255
+  # rgb() rejects the same alpha values as in viridis().
+  grDevices::rgb(cols[, 1], cols[, 2], cols[, 3], alpha = alpha)
+  if (length(alpha) > 0 && length(alpha) < nrow(cols)) {
+    alpha <- rep(alpha, length.out = nrow(cols))
+  }
   data.frame(R = cols[, 1], G = cols[, 2], B = cols[, 3], alpha = alpha)
 } # nocov end
 
