@@ -22,7 +22,7 @@ Description: Color maps designed to improve graph readability for readers with
 License: MIT + file LICENSE
 Encoding: UTF-8
 Depends:
-    R (>= 2.10)
+    R (>= 2.15.0)
 Suggests:
     hexbin (>= 1.27.0),
     ggplot2 (>= 1.0.1),
