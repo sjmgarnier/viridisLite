@@ -4,12 +4,24 @@ library(maps)
 library(scales)
 library(patchwork)
 
-unemp <- read.csv("http://datasets.flowingdata.com/unemployment09.csv",
-                  header = FALSE, stringsAsFactors = FALSE)
-names(unemp) <- c("id", "state_fips", "county_fips", "name", "year",
-                  "?", "?", "?", "rate")
+unemp <- read.csv(
+  "http://datasets.flowingdata.com/unemployment09.csv",
+  header = FALSE,
+  stringsAsFactors = FALSE
+)
+names(unemp) <- c(
+  "id",
+  "state_fips",
+  "county_fips",
+  "name",
+  "year",
+  "?",
+  "?",
+  "?",
+  "rate"
+)
 unemp$county <- tolower(gsub(" County, [A-Z]{2}", "", unemp$name))
-unemp$county <- gsub("^(.*) parish, ..$","\\1", unemp$county)
+unemp$county <- gsub("^(.*) parish, ..$", "\\1", unemp$county)
 unemp$state <- gsub("^.*([A-Z]{2}).*$", "\\1", unemp$name)
 
 county_df <- map_data("county", projection = "albers", parameters = c(39, 45))
@@ -27,8 +39,12 @@ base_graph <- ggplot(choropleth, aes(long, lat, group = group)) +
   geom_polygon(data = state_df, colour = "white", fill = NA, size = 0.25) +
   coord_fixed() +
   theme_minimal() +
-  theme(axis.line = element_blank(), axis.text = element_blank(),
-        axis.ticks = element_blank(), axis.title = element_blank())
+  theme(
+    axis.line = element_blank(),
+    axis.text = element_blank(),
+    axis.ticks = element_blank(),
+    axis.title = element_blank()
+  )
 
 optA <- base_graph +
   scale_fill_gradientn("", colours = viridis(256, option = "A")) +
