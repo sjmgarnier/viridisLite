@@ -2,6 +2,7 @@
 # - A, B, C, D, H: matplotlib v3.11.2, lib/matplotlib/_cm_listed.py
 # - F, G: seaborn v0.13.2, seaborn/cm.py
 # - E: pnnl/cmaputil, colormaps/cividis.txt (the authors' table)
+# E is also identical to S2 File of doi:10.1371/journal.pone.0199239.
 # matplotlib's cividis differs from E in 228 of 256 colors. This is expected.
 # Do not replace optionE.csv with the matplotlib version.
 
