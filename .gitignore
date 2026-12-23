@@ -9,3 +9,4 @@ vignettes/*.pdf
 cran_graphs.R
 ^revdep$
 /TODO.md
+/docs/
