@@ -6,6 +6,7 @@
 
 ## Minor improvements and fixes
 
+* Fix `viridisMap()` options `"F"` and `"G"`.
 * Fix new check issues. 
 
 ---

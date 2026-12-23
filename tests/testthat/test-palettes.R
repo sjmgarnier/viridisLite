@@ -1,3 +1,13 @@
+test_that("viridisMap options match palette colors", {
+  names <- c("magma", "inferno", "plasma", "viridis",
+             "cividis", "rocket", "mako", "turbo")
+  for (option in c(LETTERS[1:8], names)) {
+    map <- viridisMap(3, option = option)
+    colors <- grDevices::rgb(map$R, map$G, map$B, alpha = map$alpha)
+    expect_equal(colors, viridis(3, option = option))
+  }
+})
+
 context("palette generation")
 test_that("palette generation is accurate", {
 
