@@ -14,8 +14,8 @@
 `viridisLite`, and its companion package [`viridis`](https://cran.r-project.org/package=viridis) 
 provide a series of color maps that are designed to improve graph readability 
 for readers with common forms of color blindness and/or color vision deficiency. 
-The color maps are also perceptually-uniform, both in regular form and also when 
-converted to black-and-white for printing. 
+The color maps, except `turbo`, are also perceptually-uniform, both in regular
+form and also when converted to black-and-white for printing. 
 
 `viridisLite` provides the base functions for generating the color maps in base 
 `R`. The package is meant to be as lightweight and dependency-free as possible 

@@ -34,7 +34,9 @@ A data set containing the RGB values of the color maps included
    readers with all forms of color blindness;
   \item 'rocket' and 'mako' as defined in Seaborn for Python;
   \item 'turbo', an improved Jet rainbow color map for reducing false detail,
-   banding and color blindness ambiguity.
+   banding and color blindness ambiguity. 'turbo' is not perceptually
+   uniform: its lightness does not change in one direction, so different
+   values can look the same in black and white.
  }
 }
 \references{
