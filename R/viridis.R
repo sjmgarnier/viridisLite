@@ -122,6 +122,7 @@ viridis <- function(
   option = "D"
 ) {
   check_n(n)
+  option <- map_letter(option)
 
   if (begin < 0 | begin > 1 | end < 0 | end > 1) {
     stop("begin and end must be in [0,1]")
@@ -140,34 +141,6 @@ viridis <- function(
     begin <- end
     end <- tmp
   }
-
-  option <- switch(
-    EXPR = option,
-    A = "A",
-    magma = "A",
-    B = "B",
-    inferno = "B",
-    C = "C",
-    plasma = "C",
-    D = "D",
-    viridis = "D",
-    E = "E",
-    cividis = "E",
-    F = "F",
-    rocket = "F",
-    G = "G",
-    mako = "G",
-    H = "H",
-    turbo = "H",
-    {
-      warning(paste0(
-        "Option '",
-        option,
-        "' does not exist. Defaulting to 'viridis'."
-      ))
-      "D"
-    }
-  )
 
   map <- viridisLite::viridis.map[viridisLite::viridis.map$opt == option, ]
   map_cols <- grDevices::rgb(map$R, map$G, map$B)
@@ -199,6 +172,7 @@ viridisMap <- function(
 ) {
   # nocov start
   check_n(n)
+  option <- map_letter(option)
 
   if (begin < 0 | begin > 1 | end < 0 | end > 1) {
     stop("begin and end must be in [0,1]")
@@ -222,34 +196,6 @@ viridisMap <- function(
     begin <- end
     end <- tmp
   }
-
-  option <- switch(
-    EXPR = option,
-    A = "A",
-    magma = "A",
-    B = "B",
-    inferno = "B",
-    C = "C",
-    plasma = "C",
-    D = "D",
-    viridis = "D",
-    E = "E",
-    cividis = "E",
-    F = "F",
-    rocket = "F",
-    G = "G",
-    mako = "G",
-    H = "H",
-    turbo = "H",
-    {
-      warning(paste0(
-        "Option '",
-        option,
-        "' does not exist. Defaulting to 'viridis'."
-      ))
-      "D"
-    }
-  )
 
   map <- viridisLite::viridis.map[viridisLite::viridis.map$opt == option, ]
   map_cols <- grDevices::rgb(map$R, map$G, map$B)
@@ -315,4 +261,29 @@ check_n <- function(n) {
   ) {
     stop("n must be a single non-negative whole number")
   }
+}
+
+map_letter <- function(option) {
+  maps <- c(
+    "magma",
+    "inferno",
+    "plasma",
+    "viridis",
+    "cividis",
+    "rocket",
+    "mako",
+    "turbo"
+  )
+  i <- if (is.character(option) && length(option) == 1) {
+    match(option, c(LETTERS[1:8], maps))
+  } else {
+    NA
+  }
+  if (is.na(i)) {
+    stop(
+      'option must be one of "A" to "H" or: ',
+      paste0('"', maps, '"', collapse = ", ")
+    )
+  }
+  LETTERS[(i - 1) %% 8 + 1]
 }

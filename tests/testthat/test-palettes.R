@@ -126,7 +126,6 @@ test_that("palette generation is accurate", {
   )
 
   # bad inputs
-  expect_warning(viridis(1, option = "I"))
   expect_error(viridis(1, direction = 100))
   expect_error(viridis(1, begin = -1))
   expect_error(viridis(1, begin = 100))
@@ -161,6 +160,14 @@ test_that("viridisMap() applies the alpha rules of viridis()", {
     fixed = TRUE
   )
   expect_equal(viridisMap(3, alpha = c(0, 1))$alpha, c(0, 1, 0))
+})
+
+test_that("viridis() and viridisMap() reject an unknown option", {
+  bad <- list(1, NA_character_, c("A", "B"), "a", "I", "Viridis", factor("A"))
+  for (option in bad) {
+    expect_error(viridis(3, option = option), "option must be one of")
+    expect_error(viridisMap(3, option = option), "option must be one of")
+  }
 })
 
 test_that("viridis() and viridisMap() reject a bad n", {
