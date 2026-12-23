@@ -6,6 +6,7 @@
 * `viridis()` and `viridisMap()` now stop with an error when `option` is not a known color map name or letter. They no longer fall back to viridis.
 * `viridisMap()` now rejects the `alpha` values that `viridis()` rejects, and repeats a short `alpha` vector.
 * State that `turbo` is not perceptually uniform.
+* Give clear errors for invalid `begin`, `end` and `direction` values.
 * Require R 2.15.0 or later.
 
 ---

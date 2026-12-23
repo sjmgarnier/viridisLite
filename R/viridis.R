@@ -127,13 +127,7 @@ viridis <- function(
   check_n(n)
   option <- map_letter(option)
 
-  if (begin < 0 | begin > 1 | end < 0 | end > 1) {
-    stop("begin and end must be in [0,1]")
-  }
-
-  if (abs(direction) != 1) {
-    stop("direction must be 1 or -1")
-  }
+  check_range(begin, end, direction)
 
   if (n == 0) {
     return(character(0))
@@ -177,13 +171,7 @@ viridisMap <- function(
   check_n(n)
   option <- map_letter(option)
 
-  if (begin < 0 | begin > 1 | end < 0 | end > 1) {
-    stop("begin and end must be in [0,1]")
-  }
-
-  if (abs(direction) != 1) {
-    stop("direction must be 1 or -1")
-  }
+  check_range(begin, end, direction)
 
   if (n == 0) {
     return(data.frame(
@@ -263,6 +251,23 @@ check_n <- function(n) {
     !is.numeric(n) || length(n) != 1 || !is.finite(n) || n < 0 || n %% 1 != 0
   ) {
     stop("n must be a single non-negative whole number")
+  }
+}
+
+check_range <- function(begin, end, direction) {
+  is_number <- function(x) is.numeric(x) && length(x) == 1 && !is.na(x)
+  if (
+    !is_number(begin) ||
+      !is_number(end) ||
+      begin < 0 ||
+      begin > 1 ||
+      end < 0 ||
+      end > 1
+  ) {
+    stop("begin and end must be in [0,1]")
+  }
+  if (!is_number(direction) || abs(direction) != 1) {
+    stop("direction must be 1 or -1")
   }
 }
 
