@@ -152,13 +152,29 @@ test_that("palette generation is accurate", {
 
 test_that("viridisMap() applies the alpha rules of viridis()", {
   for (alpha in list(2, -1, NA)) {
-    expect_error(viridisMap(3, alpha = alpha), "not in [0,1]", fixed = TRUE)
+    expect_error(
+      viridisMap(3, alpha = alpha),
+      "alpha must be numbers in [0,1]",
+      fixed = TRUE
+    )
   }
   expect_error(
-    suppressWarnings(viridisMap(3, alpha = "a")),
-    "not in [0,1]",
+    viridisMap(3, alpha = "a"),
+    "alpha must be numbers in [0,1]",
     fixed = TRUE
   )
+  for (alpha in list("0.5", TRUE)) {
+    expect_error(
+      viridis(3, alpha = alpha),
+      "alpha must be numbers in [0,1]",
+      fixed = TRUE
+    )
+    expect_error(
+      viridisMap(3, alpha = alpha),
+      "alpha must be numbers in [0,1]",
+      fixed = TRUE
+    )
+  }
   expect_equal(viridisMap(3, alpha = c(0, 1))$alpha, c(0, 1, 0))
 })
 

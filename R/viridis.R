@@ -133,9 +133,7 @@ viridis <- function(
     return(character(0))
   }
 
-  if (length(alpha) > n) {
-    stop("alpha must not be longer than n")
-  }
+  check_alpha(alpha, n)
 
   if (direction == -1) {
     tmp <- begin
@@ -186,9 +184,7 @@ viridisMap <- function(
     ))
   }
 
-  if (length(alpha) > n) {
-    stop("alpha must not be longer than n")
-  }
+  check_alpha(alpha, n)
 
   if (direction == -1) {
     tmp <- begin
@@ -204,8 +200,6 @@ viridisMap <- function(
     interpolate = "spline"
   )
   cols <- fn_cols(seq(begin, end, length.out = n)) / 255
-  # rgb() rejects the same alpha values as in viridis().
-  grDevices::rgb(cols[, 1], cols[, 2], cols[, 3], alpha = alpha)
   if (length(alpha) > 0 && length(alpha) < nrow(cols)) {
     alpha <- rep(alpha, length.out = nrow(cols))
   }
@@ -259,6 +253,18 @@ check_n <- function(n) {
     !is.numeric(n) || length(n) != 1 || !is.finite(n) || n < 0 || n %% 1 != 0
   ) {
     stop("n must be a single non-negative whole number")
+  }
+}
+
+check_alpha <- function(alpha, n) {
+  if (
+    !is.null(alpha) &&
+      (!is.numeric(alpha) || any(is.na(alpha)) || any(alpha < 0 | alpha > 1))
+  ) {
+    stop("alpha must be numbers in [0,1]")
+  }
+  if (length(alpha) > n) {
+    stop("alpha must not be longer than n")
   }
 }
 
