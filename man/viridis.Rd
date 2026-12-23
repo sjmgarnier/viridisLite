@@ -89,14 +89,15 @@ Semi-transparent colors (\eqn{0 < alpha < 1}) are supported only on some
  devices: see \code{\link[grDevices]{rgb}}.
 }
 \examples{
-library(ggplot2)
-library(hexbin)
-
-dat <- data.frame(x = rnorm(10000), y = rnorm(10000))
-
-ggplot(dat, aes(x = x, y = y)) +
-  geom_hex() + coord_fixed() +
-  scale_fill_gradientn(colours = viridis(256, option = "D"))
+if (requireNamespace("ggplot2", quietly = TRUE) &&
+  requireNamespace("hexbin", quietly = TRUE)) {
+  library(ggplot2)
+  dat <- data.frame(x = rnorm(10000), y = rnorm(10000))
+  p <- ggplot(dat, aes(x = x, y = y)) +
+    geom_hex() + coord_fixed() +
+    scale_fill_gradientn(colours = viridis(256, option = "D"))
+  print(p)
+}
 
 # using code from RColorBrewer to demo the palette
 n = 200
