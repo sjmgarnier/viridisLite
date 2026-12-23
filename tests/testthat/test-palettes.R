@@ -181,6 +181,14 @@ test_that("viridis() and viridisMap() reject bad begin, end and direction", {
   }
 })
 
+test_that("viridis() and viridisMap() reject alpha longer than n", {
+  for (f in list(viridis, viridisMap)) {
+    for (len in c(5, 6)) {
+      expect_error(f(3, alpha = rep(1, len)), "alpha must not be longer than n")
+    }
+  }
+})
+
 test_that("viridis() and viridisMap() reject a bad n", {
   msg <- "n must be a single non-negative whole number"
   for (n in list(-1, 2.5, NA, Inf, c(2, 3), numeric(0), "3")) {

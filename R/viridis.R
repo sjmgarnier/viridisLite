@@ -133,6 +133,10 @@ viridis <- function(
     return(character(0))
   }
 
+  if (length(alpha) > n) {
+    stop("alpha must not be longer than n")
+  }
+
   if (direction == -1) {
     tmp <- begin
     begin <- end
@@ -180,6 +184,10 @@ viridisMap <- function(
       B = double(0),
       alpha = double(0)
     ))
+  }
+
+  if (length(alpha) > n) {
+    stop("alpha must not be longer than n")
   }
 
   if (direction == -1) {
