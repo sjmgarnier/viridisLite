@@ -1,3 +1,10 @@
+# Sources of the optionA.csv to optionH.csv files, checked on 2026-12-23:
+# - A, B, C, D, H: matplotlib v3.11.2, lib/matplotlib/_cm_listed.py
+# - F, G: seaborn v0.13.2, seaborn/cm.py
+# - E: pnnl/cmaputil, colormaps/cividis.txt (the authors' table)
+# matplotlib's cividis differs from E in 228 of 256 colors. This is expected.
+# Do not replace optionE.csv with the matplotlib version.
+
 optionA <- read.csv("data-raw/optionA.csv")
 optionA$opt <- "A"
 optionB <- read.csv("data-raw/optionB.csv")
