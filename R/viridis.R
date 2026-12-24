@@ -50,16 +50,18 @@
 #'
 #' @param n A non-negative whole number of colors to be in the palette.
 #'
-#' @param alpha	The alpha transparency, a number in [0,1], see argument alpha in
-#' \code{\link[grDevices]{hsv}}.
+#' @param alpha The alpha transparency: one number in [0,1], or a vector of such
+#'  numbers that is not longer than the number of colors. A shorter vector is
+#'  repeated. With \code{NULL}, the colors have no transparency. See argument
+#'  alpha in \code{\link[grDevices]{hsv}}.
 #'
 #' @param begin The (corrected) hue in [0,1] at which the color map begins.
 #'
 #' @param end The (corrected) hue in [0,1] at which the color map ends.
 #'
 #' @param direction Sets the order of colors in the scale. If 1, the default,
-#'  colors are ordered from darkest to lightest. If -1, the order of colors is
-#'  reversed.
+#'  colors are ordered from darkest to lightest (except \code{turbo}, which is
+#'  dark at both ends). If -1, the order of colors is reversed.
 #'
 #' @param option A character string indicating the color map option to use.
 #'  Eight options are available:
