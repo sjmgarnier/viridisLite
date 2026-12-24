@@ -20,6 +20,7 @@ Description: Color maps designed to improve graph readability for readers with
     continuous color and fill scales and can be found at 
     <https://cran.r-project.org/package=viridis>.
 License: MIT + file LICENSE
+Copyright: file inst/COPYRIGHTS
 Encoding: UTF-8
 Depends:
     R (>= 2.15.0)
