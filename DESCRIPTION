@@ -27,7 +27,7 @@ Depends:
 Suggests:
     hexbin (>= 1.27.0),
     ggplot2 (>= 1.0.1),
-    testthat,
+    testthat (>= 3.0.0),
     covr
 URL: https://sjmgarnier.github.io/viridisLite/, https://github.com/sjmgarnier/viridisLite/
 BugReports: https://github.com/sjmgarnier/viridisLite/issues/

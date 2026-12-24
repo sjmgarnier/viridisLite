@@ -199,7 +199,7 @@ test_that("viridis() and viridisMap() reject bad begin, end and direction", {
 
 test_that("viridis() and viridisMap() reject alpha longer than n", {
   for (f in list(viridis, viridisMap)) {
-    for (len in c(5, 6)) {
+    for (len in c(4, 5, 6)) {
       expect_error(f(3, alpha = rep(1, len)), "alpha must not be longer than n")
     }
   }
@@ -229,5 +229,36 @@ test_that("viridis() and viridisMap() reject a bad n", {
   for (n in list(-1, 2.5, NA, Inf, c(2, 3), numeric(0), "3")) {
     expect_error(viridis(n), msg)
     expect_error(viridisMap(n), msg)
+  }
+})
+
+maps <- c(
+  "magma", "inferno", "plasma", "viridis",
+  "cividis", "rocket", "mako", "turbo"
+)
+
+test_that("all colors of each map are unchanged", {
+  local_edition(3)
+  for (option in maps) {
+    expect_snapshot(cat(viridis(256, option = option), fill = 80))
+  }
+})
+
+test_that("alpha, begin, end and direction change the colors", {
+  expect_identical(viridis(7, begin = 0.2, end = 0.8), viridis(11)[3:9])
+  expect_identical(viridis(7, direction = -1), rev(viridis(7)))
+  expect_identical(substr(viridis(3, alpha = 0.5), 8, 9), rep("80", 3))
+})
+
+test_that("wrappers and viridisMap() pass on all arguments", {
+  for (option in maps) {
+    expected <- viridis(7, 0.5, 0.2, 0.8, -1, option)
+    wrapper <- match.fun(option)
+    expect_identical(wrapper(7, 0.5, 0.2, 0.8, -1), expected)
+    map <- viridisMap(7, 0.5, 0.2, 0.8, -1, option)
+    expect_identical(
+      grDevices::rgb(map$R, map$G, map$B, alpha = map$alpha),
+      expected
+    )
   }
 })
