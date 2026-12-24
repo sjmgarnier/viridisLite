@@ -205,6 +205,12 @@ test_that("viridis() and viridisMap() reject alpha longer than n", {
   }
 })
 
+test_that("viridis() and viridisMap() accept n with rounding error", {
+  expect_length(viridis(0.29 * 100), 29)
+  expect_equal(nrow(viridisMap(0.29 * 100)), 29)
+  expect_identical(viridis((0.1 + 0.2) * 10), viridis(3))
+})
+
 test_that("viridis() and viridisMap() reject a bad n", {
   msg <- "n must be a single non-negative whole number"
   for (n in list(-1, 2.5, NA, Inf, c(2, 3), numeric(0), "3")) {

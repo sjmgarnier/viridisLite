@@ -124,7 +124,7 @@ viridis <- function(
   direction = 1,
   option = "D"
 ) {
-  check_n(n)
+  n <- check_n(n)
   option <- map_letter(option)
 
   check_range(begin, end, direction)
@@ -170,7 +170,7 @@ viridisMap <- function(
   option = "D"
 ) {
   # nocov start
-  check_n(n)
+  n <- check_n(n)
   option <- map_letter(option)
 
   check_range(begin, end, direction)
@@ -250,10 +250,15 @@ turbo <- function(n, alpha = 1, begin = 0, end = 1, direction = 1) {
 
 check_n <- function(n) {
   if (
-    !is.numeric(n) || length(n) != 1 || !is.finite(n) || n < 0 || n %% 1 != 0
+    !is.numeric(n) ||
+      length(n) != 1 ||
+      !is.finite(n) ||
+      round(n) < 0 ||
+      abs(n - round(n)) > sqrt(.Machine$double.eps)
   ) {
     stop("n must be a single non-negative whole number")
   }
+  round(n)
 }
 
 check_alpha <- function(alpha, n) {
