@@ -15,3 +15,4 @@ cran-comments.md
 ^revdep$
 ^CRAN-SUBMISSION$
 ^TODO\.md$
+^man/figures/maps\.png$

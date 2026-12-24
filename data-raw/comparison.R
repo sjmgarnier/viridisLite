@@ -1,3 +1,5 @@
+library(viridisLite)
+
 n_col <- 128
 
 img <- function(obj, nam) {

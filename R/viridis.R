@@ -171,7 +171,6 @@ viridisMap <- function(
   direction = 1,
   option = "D"
 ) {
-  # nocov start
   n <- check_n(n)
   option <- map_letter(option)
 
@@ -204,7 +203,7 @@ viridisMap <- function(
   cols <- fn_cols(seq(begin, end, length.out = n)) / 255
   alpha <- if (is.null(alpha)) 1 else rep(alpha, length.out = n)
   data.frame(R = cols[, 1], G = cols[, 2], B = cols[, 3], alpha = alpha)
-} # nocov end
+}
 
 #' @rdname viridis
 #' @export

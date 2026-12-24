@@ -34,8 +34,6 @@ viridis.map <- rbind(
   optionH
 )
 
-# usethis::use_data(viridis.map, overwrite = TRUE)
-
 if (file.exists("R/zzz.R")) {
   file.remove("R/zzz.R")
 }
