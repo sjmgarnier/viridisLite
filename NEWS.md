@@ -5,6 +5,8 @@
 * `viridis()` and `viridisMap()` now stop with an error when `n` is not a single non-negative whole number.
 * `viridis()` and `viridisMap()` now stop with an error when `option` is not a known color map name or letter. They no longer fall back to viridis.
 * `viridisMap()` now rejects the `alpha` values that `viridis()` rejects, and repeats a short `alpha` vector.
+* `viridis()` and `viridisMap()` now stop with an error when `alpha` is empty.
+* `viridisMap()` now accepts `alpha = NULL`.
 * State that `turbo` is not perceptually uniform.
 * Give clear errors for invalid `begin`, `end` and `direction` values.
 * `viridis()` and `viridisMap()` now stop with an error when `alpha` is longer than `n`.

@@ -200,9 +200,7 @@ viridisMap <- function(
     interpolate = "spline"
   )
   cols <- fn_cols(seq(begin, end, length.out = n)) / 255
-  if (length(alpha) > 0 && length(alpha) < nrow(cols)) {
-    alpha <- rep(alpha, length.out = nrow(cols))
-  }
+  alpha <- if (is.null(alpha)) 1 else rep(alpha, length.out = n)
   data.frame(R = cols[, 1], G = cols[, 2], B = cols[, 3], alpha = alpha)
 } # nocov end
 
@@ -264,7 +262,10 @@ check_n <- function(n) {
 check_alpha <- function(alpha, n) {
   if (
     !is.null(alpha) &&
-      (!is.numeric(alpha) || any(is.na(alpha)) || any(alpha < 0 | alpha > 1))
+      (!is.numeric(alpha) ||
+        length(alpha) == 0 ||
+        any(is.na(alpha)) ||
+        any(alpha < 0 | alpha > 1))
   ) {
     stop("alpha must be numbers in [0,1]")
   }

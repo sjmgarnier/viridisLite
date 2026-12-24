@@ -211,6 +211,19 @@ test_that("viridis() and viridisMap() accept n with rounding error", {
   expect_identical(viridis((0.1 + 0.2) * 10), viridis(3))
 })
 
+test_that("viridis() and viridisMap() handle NULL and empty alpha", {
+  expect_identical(viridis(3, alpha = NULL), substr(viridis(3), 1, 7))
+  expect_equal(viridisMap(3, alpha = NULL)$alpha, c(1, 1, 1))
+  for (f in list(viridis, viridisMap)) {
+    expect_error(
+      f(3, alpha = numeric(0)),
+      "alpha must be numbers in [0,1]",
+      fixed = TRUE
+    )
+  }
+  expect_identical(viridis(0, alpha = numeric(0)), character(0))
+})
+
 test_that("viridis() and viridisMap() reject a bad n", {
   msg <- "n must be a single non-negative whole number"
   for (n in list(-1, 2.5, NA, Inf, c(2, 3), numeric(0), "3")) {
