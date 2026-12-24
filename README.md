@@ -1,12 +1,12 @@
 # viridisLite - Colorblind-Friendly Color Maps for R <img src="man/figures/logo.png" align="right" alt="" width="120" />
 
 <!-- badges: start -->
-[![DOI](https://zenodo.org/badge/44360137.svg)](https://zenodo.org/badge/latestdoi/44360137)
+[![DOI](https://zenodo.org/badge/44360137.svg)](https://zenodo.org/doi/10.5281/zenodo.4678326)
 [![R-CMD-check](https://github.com/sjmgarnier/viridisLite/workflows/R-CMD-check/badge.svg)](https://github.com/sjmgarnier/viridisLite/actions)
 [![Codecov test coverage](https://codecov.io/gh/sjmgarnier/viridisLite/branch/master/graph/badge.svg)](https://app.codecov.io/gh/sjmgarnier/viridisLite?branch=master)
 [![cran version](http://www.r-pkg.org/badges/version/viridisLite)](https://cran.r-project.org/package=viridisLite)
-[![rstudio mirror per-month downloads](http://cranlogs.r-pkg.org/badges/viridisLite)](https://github.com/metacran/cranlogs.app)
-[![rstudio mirror total downloads](http://cranlogs.r-pkg.org/badges/grand-total/viridisLite?color=yellowgreen)](https://github.com/metacran/cranlogs.app)
+[![rstudio mirror per-month downloads](http://cranlogs.r-pkg.org/badges/viridisLite)](https://github.com/r-hub/cranlogs.app)
+[![rstudio mirror total downloads](http://cranlogs.r-pkg.org/badges/grand-total/viridisLite?color=yellowgreen)](https://github.com/r-hub/cranlogs.app)
 <!-- badges: end -->
 
 ## Description
@@ -63,11 +63,11 @@ The color maps `viridis`, `magma`, `inferno`, and `plasma` were created by
 Stéfan van der Walt ([@stefanv](https://github.com/stefanv)) and Nathaniel Smith ([@njsmith](https://github.com/njsmith)). If you want to know more about the 
 science behind the creation of these color maps, you can watch this 
 [presentation of `viridis`](https://youtu.be/xAoljeRJ3lU) by their authors at 
-[SciPy 2015](http://scipy2015.scipy.org/). 
+[SciPy 2015](https://scipy2015.scipy.org/). 
 
 The color map `cividis` is a corrected version of 'viridis', developed by 
 Jamie R. Nuñez, Christopher R. Anderton, and Ryan S. Renslow, and originally 
-ported to `R` by Marco Sciaini ([@msciain](https://github.com/marcosci)). More 
+ported to `R` by Marco Sciaini ([@marcosci](https://github.com/marcosci)). More 
 info about `cividis` can be found in 
 [this paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0199239).
 

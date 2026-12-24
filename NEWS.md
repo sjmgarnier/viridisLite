@@ -4,16 +4,14 @@
 
 * Fix the authors of the BibTeX citation.
 * Include the copyright notices of the color map sources.
+* Require R 2.15.0 or later.
+* State that `turbo` is not perceptually uniform.
+* `viridis()` and `viridisMap()` now stop with an error when `alpha` is empty, longer than `n`, or not numbers in [0,1].
+* `viridis()` and `viridisMap()` now stop with a clear error when `begin` or `end` is not a single number in [0,1], or `direction` is not 1 or -1. Some values that 0.4.3 accepted, such as `begin = "0.2"` or `direction = TRUE`, now stop.
 * `viridis()` and `viridisMap()` now stop with an error when `n` is not a single non-negative whole number.
 * `viridis()` and `viridisMap()` now stop with an error when `option` is not a known color map name or letter. They no longer fall back to viridis.
-* `viridisMap()` now rejects the `alpha` values that `viridis()` rejects, and repeats a short `alpha` vector.
-* `viridis()` and `viridisMap()` now stop with an error when `alpha` is empty.
 * `viridisMap()` now accepts `alpha = NULL`.
-* State that `turbo` is not perceptually uniform.
-* Give clear errors for invalid `begin`, `end` and `direction` values.
-* `viridis()` and `viridisMap()` now stop with an error when `alpha` is longer than `n`.
-* Require numeric `alpha` values in `viridis()` and `viridisMap()`.
-* Require R 2.15.0 or later.
+* `viridisMap()` now repeats a short `alpha` vector.
 * Fix `viridisMap()` options `"F"` and `"G"`.
 
 ---
