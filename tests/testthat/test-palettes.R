@@ -187,7 +187,7 @@ test_that("viridis() and viridisMap() reject an unknown option", {
 })
 
 test_that("viridis() and viridisMap() reject bad begin, end and direction", {
-  range_msg <- "begin and end must be in [0,1]"
+  range_msg <- "begin and end must each be a single number in [0,1]"
   for (f in list(viridis, viridisMap)) {
     for (x in list(NA, NA_real_, c(0, 1), numeric(0), "1", TRUE)) {
       expect_error(f(3, begin = x), range_msg, fixed = TRUE)

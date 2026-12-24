@@ -254,7 +254,7 @@ check_n <- function(n) {
       round(n) < 0 ||
       abs(n - round(n)) > sqrt(.Machine$double.eps)
   ) {
-    stop("n must be a single non-negative whole number")
+    stop("n must be a single non-negative whole number", call. = FALSE)
   }
   round(n)
 }
@@ -267,10 +267,13 @@ check_alpha <- function(alpha, n) {
         any(is.na(alpha)) ||
         any(alpha < 0 | alpha > 1))
   ) {
-    stop("alpha must be numbers in [0,1]")
+    stop("alpha must be numbers in [0,1]", call. = FALSE)
   }
   if (length(alpha) > n) {
-    stop("alpha must not be longer than n")
+    stop(
+      "alpha must not be longer than n, the number of colors",
+      call. = FALSE
+    )
   }
 }
 
@@ -284,10 +287,10 @@ check_range <- function(begin, end, direction) {
       end < 0 ||
       end > 1
   ) {
-    stop("begin and end must be in [0,1]")
+    stop("begin and end must each be a single number in [0,1]", call. = FALSE)
   }
   if (!is_number(direction) || abs(direction) != 1) {
-    stop("direction must be 1 or -1")
+    stop("direction must be 1 or -1", call. = FALSE)
   }
 }
 
@@ -310,7 +313,8 @@ map_letter <- function(option) {
   if (is.na(i)) {
     stop(
       'option must be one of "A" to "H" or: ',
-      paste0('"', maps, '"', collapse = ", ")
+      paste0('"', maps, '"', collapse = ", "),
+      call. = FALSE
     )
   }
   LETTERS[(i - 1) %% 8 + 1]
