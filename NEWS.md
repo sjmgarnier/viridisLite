@@ -2,6 +2,7 @@
 
 ## Minor improvements and fixes
 
+* Fix the authors of the BibTeX citation.
 * `viridis()` and `viridisMap()` now stop with an error when `n` is not a single non-negative whole number.
 * `viridis()` and `viridisMap()` now stop with an error when `option` is not a known color map name or letter. They no longer fall back to viridis.
 * `viridisMap()` now rejects the `alpha` values that `viridis()` rejects, and repeats a short `alpha` vector.
