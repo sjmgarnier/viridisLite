@@ -1,4 +1,4 @@
-# viridisLite (development version)
+# viridisLite 0.5.0
 
 ## Minor improvements and fixes
 
