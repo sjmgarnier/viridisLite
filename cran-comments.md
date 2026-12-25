@@ -1,38 +1,42 @@
 ## Test environments
 
-* local OS X 26.2, R 4.5.2, ARM
-* local OS X 26.2, R-devel, ARM
-* Github Actions "windows-latest (release)"
-* Github Actions "macOS-latest (release)"
-* Github Actions "ubuntu-latest (oldrel-1)"
-* Github Actions "ubuntu-latest (release)"
-* Github Actions "ubuntu-latest (devel)"
-* r-hub linux (R-devel)
-* r-hub m1-san (R-devel)
-* r-hub macos-arm64 (R-devel)
-* r-hub windows (R-devel)
-* win-builder.r-project.org
+* local macOS 27.2.1, R 4.6.2, ARM
+* GitHub Actions: windows-latest (release)
+* GitHub Actions: macOS-latest (release)
+* GitHub Actions: ubuntu-latest (devel, release, oldrel-1)
+* R-hub: linux, macos-arm64, windows (R-devel)
+* win-builder: R-devel, R-release (4.6.2), R-oldrelease (4.5.3)
 
 ## R CMD check results
 
-There were no ERRORs or WARNINGs.
+There were no ERRORs or WARNINGs. One NOTE appeared on the local macOS
+machine only. It is about the local HTML tools.
 
-## Downstream dependencies
+## Changes that can affect users
 
-Downstream dependencies on CRAN and Bioconductor were checked with 
-'revdepcheck::revdep_check()'. We checked 119 reverse dependencies from CRAN, 
-comparing R CMD check results across CRAN and dev versions of this package.
+Invalid values of `alpha`, `begin`, `end`, `direction`, `n` and `option`
+now give an error.
 
- * We saw 0 new problems
- * We failed to check 3 packages
+## Reverse dependencies
 
-Issues with CRAN packages are summarised below.
+We used `revdepcheck::revdep_check()` to compare version 0.5.0 with the
+CRAN version 0.4.3. We selected 439 packages from CRAN and Bioconductor.
+These are the reverse dependencies of viridisLite, and the packages that
+depend on viridis.
 
-### Failed to check
+We found no new problem in the code that ran.
 
-* eaf              (NA)
-* HotellingEllipse (NA)
-* Quartet          (NA)
+`revdepcheck` reports `scales` as newly broken. This is a false positive.
+The check of `scales` crashes with both versions. We ran its color and
+palette tests and examples separately. They passed with both versions.
+
+We could not check 11 of the 439 packages: APL, bayesdfa, cosimmr, fCWTr,
+hespdiv (Windows only), iSEE, multiscape, prioriactions, scDblFinder,
+simmr and spsurv. We checked the other 428 packages in full or in part.
+For 31 packages besides scales, an error, a warning or a timeout stopped
+a part of the check with both versions.
+
+We found no affected package, so we notified no maintainer.
 
 ## CRAN team comments
 
